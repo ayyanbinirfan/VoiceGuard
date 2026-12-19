@@ -32,7 +32,7 @@ The CI workflow runs the same checks plus a Docker build and smoke test on every
 2. In Render: **New → Blueprint**.
 3. Select this GitHub repository and click **Apply**.
 4. Render builds the Dockerfile, downloads and checksums `best.pt`, then starts the service.
-5. The public URL will be `https://voiceguard.onrender.com` (or Render's assigned suffix if that name is taken).
+5. This deployment's public URL is `https://voiceguard-43cb.onrender.com` (`voiceguard` was already taken, so Render assigned the suffix `43cb`).
 
 The free instance sleeps after 15 minutes idle; the first request after a pause takes about a minute.
 

@@ -8,7 +8,7 @@ Build it with `node reports/presentation/build_slides.js <repo root> <out.pptx>`
 
 1. Start the service:
    - **Local:** `uvicorn api.main:app --port 8000` and open http://localhost:8000.
-   - **Render:** open https://voiceguard.onrender.com about two minutes early, because the free instance sleeps
+   - **Render:** open https://voiceguard-43cb.onrender.com about two minutes early, because the free instance sleeps
      after 15 minutes idle. Each clip takes several seconds there (0.1 CPU); the local server is instant, so use it
      as the fallback if the network is slow.
 2. Copy the four demo clips below to the desktop. The scores were checked through the API code on 2026-12-06.
