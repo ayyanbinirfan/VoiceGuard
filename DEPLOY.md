@@ -1,6 +1,6 @@
 # VoiceGuard deployment
 
-VoiceGuard is a rebranded deployment of the original [SpoofSentinel](https://github.com/igmoiiz/SpoofSentinel) course project. The trained checkpoint is served from the original [Hugging Face mirror](https://huggingface.co/igmoiiz/SpoofSentinel) and is verified by SHA-256 at image build time. Credit for the research, data experiments, and model belongs to the original authors.
+VoiceGuard is an audio deepfake detection service. The trained checkpoint is served from the [Hugging Face mirror](https://huggingface.co/igmoiiz/SpoofSentinel) and is verified by SHA-256 at image build time. Credit for the research, data experiments, and model belongs to the original authors.
 
 ## Local API
 

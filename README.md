@@ -2,7 +2,7 @@
 
 Generalizable audio deepfake detection against unseen synthesis attacks.
 
-Rebranded deployment of [SpoofSentinel](https://github.com/igmoiiz/SpoofSentinel), a CS455 Deep Learning project by igmoiiz (Air University Multan). The trained checkpoint is served from the original [Hugging Face mirror](https://huggingface.co/igmoiiz/SpoofSentinel); all credit for the research and model belongs to the original authors.
+VoiceGuard detects AI-generated speech using a checkpoint published on the [Hugging Face mirror](https://huggingface.co/igmoiiz/SpoofSentinel). The research and model originate from the CS455 project by igmoiiz (Air University Multan); credit belongs to the original authors.
 
 **Live demo:** https://voiceguard-43cb.onrender.com (free tier: the first request after 15 min idle takes about a minute) · **Source:** https://github.com/ayyanbinirfan/VoiceGuard · **Original project/model:** https://huggingface.co/igmoiiz/SpoofSentinel
 
