@@ -5,8 +5,8 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("torchaudio")
 
-from spoofsentinel.config import Cfg, load_config  # noqa: E402
-from spoofsentinel.features.frontends import Frontend, SpecAugment, feature_shape  # noqa: E402
+from voiceguard.config import Cfg, load_config  # noqa: E402
+from voiceguard.features.frontends import Frontend, SpecAugment, feature_shape  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 

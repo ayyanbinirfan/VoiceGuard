@@ -42,7 +42,7 @@ The best front-end from E01–E03 under the selection rule becomes `F*`. Note: d
 | ★E09a | silence trimming ON in train **and** test | does a model trained without the silence cue generalize differently? |
 | ★E09b | **no training**: re-evaluate the trained E01 checkpoint with silence trimming ON at test time only | cleanest shortcut test: if E01's EER jumps when silence is removed, it relied on silence |
 
-E09b is evaluation-only (`python -m spoofsentinel.evaluate --run runs/<E01 run> --override configs/experiments/E09b.yaml`), so it costs minutes, not a training slot.
+E09b is evaluation-only (`python -m voiceguard.evaluate --run runs/<E01 run> --override configs/experiments/E09b.yaml`), so it costs minutes, not a training slot.
 
 ## Stage D — Optimisation (best model so far, on `train_subset_frac: 0.5`)
 All Stage D runs train on a fixed, attack-stratified 50 % subset (seed 42). Each sweep includes its own subset baseline so comparisons are fair. Final runs use 100 %.

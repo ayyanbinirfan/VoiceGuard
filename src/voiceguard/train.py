@@ -1,7 +1,7 @@
 """Training loop: train on `train`, select on `dev` EER, save everything needed to reproduce.
 
-    python -m spoofsentinel.train --cfg configs/experiments/E01.yaml [--override configs/smoke.yaml]
-    python -m spoofsentinel.train --resume runs/<run_id>     # continue after a crash or power cut
+    python -m voiceguard.train --cfg configs/experiments/E01.yaml [--override configs/smoke.yaml]
+    python -m voiceguard.train --resume runs/<run_id>     # continue after a crash or power cut
 
 Outputs go to runs/<exp_id>_<model>_<frontend>_<YYYYmmdd-HHMM>/ (ARCHITECTURE.md §4).
 Only dev is used here; eval and In-the-Wild are never touched (CLAUDE.md rule 5).
@@ -27,13 +27,13 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from spoofsentinel.config import load_config, save_config
-from spoofsentinel.data.dataset import SpoofDataset, SSLFeatureDataset
-from spoofsentinel.data.manifests import load_manifest, stratified_subset
-from spoofsentinel.data.sampler import balanced_sampler, class_weights
-from spoofsentinel.metrics import compute_eer
-from spoofsentinel.models.registry import build_model, count_params
-from spoofsentinel.seed import set_seed, worker_init_fn
+from voiceguard.config import load_config, save_config
+from voiceguard.data.dataset import SpoofDataset, SSLFeatureDataset
+from voiceguard.data.manifests import load_manifest, stratified_subset
+from voiceguard.data.sampler import balanced_sampler, class_weights
+from voiceguard.metrics import compute_eer
+from voiceguard.models.registry import build_model, count_params
+from voiceguard.seed import set_seed, worker_init_fn
 
 log = logging.getLogger("train")
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,8 +78,8 @@ def save_atomic(obj, path: Path) -> None:
 def make_loader(df, cfg, split: str, role: str, sampler=None) -> DataLoader:
     d = cfg.data
     train = role == "train"
-    if d.source == "ssl_cache":  # E20: features cached by spoofsentinel.ssl_extract
-        from spoofsentinel.ssl_extract import ssl_cache_dir
+    if d.source == "ssl_cache":  # E20: features cached by voiceguard.ssl_extract
+        from voiceguard.ssl_extract import ssl_cache_dir
 
         dataset = SSLFeatureDataset(df, ssl_cache_dir(cfg), split)
     else:

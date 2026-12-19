@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from spoofsentinel.data.audio import (
+from voiceguard.data.audio import (
     crop_or_pad,
     float_to_int16,
     int16_to_float,
@@ -10,7 +10,7 @@ from spoofsentinel.data.audio import (
     sliding_windows,
     trim_silence,
 )
-from spoofsentinel.data.augment import add_noise, build_waveform_augment, rawboost_lite
+from voiceguard.data.augment import add_noise, build_waveform_augment, rawboost_lite
 
 
 def test_crop_or_pad_shapes_and_modes():

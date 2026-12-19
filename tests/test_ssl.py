@@ -8,12 +8,12 @@ import yaml
 torch = pytest.importorskip("torch")
 pytest.importorskip("torchaudio")
 
-from spoofsentinel.config import load_config  # noqa: E402
-from spoofsentinel.data import manifests as M  # noqa: E402
-from spoofsentinel.data.dataset import SSLFeatureDataset  # noqa: E402
-from spoofsentinel.models.registry import build_model  # noqa: E402
-from spoofsentinel.ssl_extract import extract_split, pool, ssl_cache_dir  # noqa: E402
-from spoofsentinel.train import train  # noqa: E402
+from voiceguard.config import load_config  # noqa: E402
+from voiceguard.data import manifests as M  # noqa: E402
+from voiceguard.data.dataset import SSLFeatureDataset  # noqa: E402
+from voiceguard.models.registry import build_model  # noqa: E402
+from voiceguard.ssl_extract import extract_split, pool, ssl_cache_dir  # noqa: E402
+from voiceguard.train import train  # noqa: E402
 
 TINY = {
     "exp_id": "T20",

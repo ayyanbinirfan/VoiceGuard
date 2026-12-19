@@ -5,9 +5,9 @@ import pytest
 torch = pytest.importorskip("torch")
 pytest.importorskip("torchaudio")
 
-from spoofsentinel.config import load_config  # noqa: E402
-from spoofsentinel.models.rawnet_lite import SincConv  # noqa: E402
-from spoofsentinel.models.registry import build_model, count_params  # noqa: E402
+from voiceguard.config import load_config  # noqa: E402
+from voiceguard.models.rawnet_lite import SincConv  # noqa: E402
+from voiceguard.models.registry import build_model, count_params  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 

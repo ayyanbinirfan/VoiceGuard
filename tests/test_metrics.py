@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from spoofsentinel.metrics import classification_metrics, compute_eer, per_attack_eer
+from voiceguard.metrics import classification_metrics, compute_eer, per_attack_eer
 
 
 def test_eer_perfect_separation():

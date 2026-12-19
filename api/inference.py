@@ -15,9 +15,9 @@ import numpy as np
 import soundfile as sf
 import torch
 
-from spoofsentinel.config import Cfg, read_resolved
-from spoofsentinel.data.audio import decode_bytes, float_to_int16, int16_to_float, sliding_windows
-from spoofsentinel.models.registry import build_model
+from voiceguard.config import Cfg, read_resolved
+from voiceguard.data.audio import decode_bytes, float_to_int16, int16_to_float, sliding_windows
+from voiceguard.models.registry import build_model
 
 
 class UndecodableAudio(ValueError):

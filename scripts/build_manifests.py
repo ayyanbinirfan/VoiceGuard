@@ -10,8 +10,8 @@ import json
 import logging
 from pathlib import Path
 
-from spoofsentinel.config import load_config
-from spoofsentinel.data import manifests as M
+from voiceguard.config import load_config
+from voiceguard.data import manifests as M
 
 log = logging.getLogger("build_manifests")
 

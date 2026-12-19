@@ -15,7 +15,7 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
-from spoofsentinel.config import load_config, read_resolved
+from voiceguard.config import load_config, read_resolved
 
 log = logging.getLogger("export_model")
 FILES = ("best.pt", "config.resolved.yaml", "dev_threshold.json", "metrics.json")

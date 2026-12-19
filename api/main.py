@@ -1,4 +1,4 @@
-"""SpoofSentinel REST API (ARCHITECTURE.md §6).
+"""VoiceGuard REST API (ARCHITECTURE.md §6).
 
     uvicorn api.main:app --host 0.0.0.0 --port 8000
 
@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from api.inference import AudioTooLong, Detector, UndecodableAudio
-from spoofsentinel.config import load_config
+from voiceguard.config import load_config
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = Path(__file__).parent / "static"
@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="SpoofSentinel", version="1.0", lifespan=lifespan,
+app = FastAPI(title="VoiceGuard", version="1.0", lifespan=lifespan,
               description="Audio deepfake detection. Score = P(spoof); higher means more likely fake.")
 
 

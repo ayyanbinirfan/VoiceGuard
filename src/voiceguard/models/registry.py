@@ -8,12 +8,12 @@ from __future__ import annotations
 import torch
 import torch.nn as nn
 
-from spoofsentinel.features.frontends import Frontend
-from spoofsentinel.models.lcnn import LCNN
-from spoofsentinel.models.rawnet_lite import RawNetLite
-from spoofsentinel.models.resnet import resnet18_1ch
-from spoofsentinel.models.simple_cnn import SimpleCNN
-from spoofsentinel.models.ssl_head import SSLHead
+from voiceguard.features.frontends import Frontend
+from voiceguard.models.lcnn import LCNN
+from voiceguard.models.rawnet_lite import RawNetLite
+from voiceguard.models.resnet import resnet18_1ch
+from voiceguard.models.simple_cnn import SimpleCNN
+from voiceguard.models.ssl_head import SSLHead
 
 
 class SpoofModel(nn.Module):

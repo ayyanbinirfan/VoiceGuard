@@ -1,7 +1,7 @@
-# Project Specification — SpoofSentinel
+# Project Specification — VoiceGuard
 
 ## 1. Title
-**SpoofSentinel: Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks**
+**VoiceGuard: Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks**
 
 Group members: Abdul Moaiz (233507), Abdullah Nadeem (233577), Shah Abdullah (233585) · Section CS-A-F23-7th · Instructor: Dr. Abdul Jabbar
 
@@ -40,7 +40,7 @@ Countermeasures trained on ASVspoof 2019 LA achieve low error on attacks seen in
 |---|---|---|
 | Problem identification & proposal | 10% | §2–§6 of this file → proposal PDF |
 | Literature review & dataset preparation | 15% | §3; `docs/DATA.md`; `reports/eda/`; `notebooks/01_eda.ipynb` |
-| Model design & implementation | 20% | `docs/ARCHITECTURE.md`; `src/spoofsentinel/models/`, `train.py` |
+| Model design & implementation | 20% | `docs/ARCHITECTURE.md`; `src/voiceguard/models/`, `train.py` |
 | Experimentation & performance evaluation | 20% | `docs/EXPERIMENTS.md`; `reports/results/`; `reports/figures/` |
 | Application development, testing & deployment | 20% | `api/`, `tests/`, Dockerfile, deployed URL |
 | Presentation & demo | 10% | Live demo via `api/static/index.html` |
@@ -48,7 +48,7 @@ Countermeasures trained on ASVspoof 2019 LA achieve low error on attacks seen in
 
 ### Phase 2 checklist from the brief (every item must have an artifact)
 - [x] Loss function + optimizer defined (weighted CE; Adam/AdamW/SGD): `configs/base.yaml` (`loss`, `optim`); `train.py` `build_optimizer`; report §3.3
-- [x] Training + validation loops: `src/spoofsentinel/train.py` (`train_epoch`, `score`); `tests/test_train.py`
+- [x] Training + validation loops: `src/voiceguard/train.py` (`train_epoch`, `score`); `tests/test_train.py`
 - [x] Checkpoints + configs saved: `runs/<run_id>/` (`best.pt`, `last.pt`, `config.resolved.yaml`, `git_hash.txt`, `pip_freeze.txt`); D-31, D-33
 - [x] Learning rate / optimizer / batch size / epochs experiments: E10_lr*, E11_sgd, E12_bs16/64 (Stage D, D-34); early stopping on epochs; report §4.4
 - [x] Alternative architectures: E01, E05, E13, E14 (Stage B, D-29); report §4.2

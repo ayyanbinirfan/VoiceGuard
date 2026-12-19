@@ -47,7 +47,7 @@ const pngSize = (f) => { const b = fs.readFileSync(f); return [b.readUInt32BE(16
 
 // ------------------------------------------------------------------ theme and layouts
 const THEME = {
-  name: "SpoofSentinel",
+  name: "VoiceGuard",
   headFontFace: "Cambria",
   bodyFontFace: "Calibri",
   colors: {
@@ -62,8 +62,8 @@ const SPLIT_COLORS = ["0072B2", "E69F00", "009E73"]; // dev / eval / ITW, as in 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "SpoofSentinel: Phase 2 presentation";
-pres.author = "SpoofSentinel group";
+pres.title = "VoiceGuard: Phase 2 presentation";
+pres.author = "VoiceGuard group";
 const C = pres.SchemeColor;
 const W = 13.333, M = 0.6;
 
@@ -81,7 +81,7 @@ pres.defineSlideMaster({
     { placeholder: { options: { name: "title", type: "title", x: M, y: 0.35, w: W - 2 * M, h: 0.9,
       fontFace: THEME.headFontFace, fontSize: 32, bold: true, color: C.text1, valign: "middle", margin: 0 }, text: "" } },
     { image: { path: path.join(ASSET, "mark_ink.png"), x: M, y: 6.98, w: 0.3, h: 0.24 } },
-    { text: { text: "SpoofSentinel · CS455 Deep Learning", options: { x: M + 0.4, y: 6.95, w: 6, h: 0.3,
+    { text: { text: "VoiceGuard · CS455 Deep Learning", options: { x: M + 0.4, y: 6.95, w: 6, h: 0.3,
       fontFace: THEME.bodyFontFace, fontSize: 10, color: C.accent5, margin: 0, valign: "middle" } } },
   ],
   slideNumber: { x: W - M - 0.6, y: 6.95, w: 0.6, h: 0.3, fontFace: THEME.bodyFontFace, fontSize: 10, color: C.accent5, align: "right" },
@@ -129,7 +129,7 @@ function eerChart(slide, ids, labels, x, y, w, h, title, name) {
 pres.addSection({ title: "Opening" });
 let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Opening" });
 s.addImage({ path: path.join(ASSET, "mark_white.png"), x: M, y: 0.8, w: 1.6, h: 1.29, objectName: "logo" });
-s.addText("SpoofSentinel", { placeholder: "title" });
+s.addText("VoiceGuard", { placeholder: "title" });
 T(s, "Generalisable audio deepfake detection against unseen synthesis attacks", { x: M, y: 3.85, w: 10.5, h: 0.6, fontSize: 22, color: "D8D4CC", objectName: "subtitle" });
 T(s, [
   { text: "Abdul Moaiz (233507) · Abdullah Nadeem (233577) · Shah Abdullah (233585)", options: { breakLine: true } },
@@ -319,7 +319,7 @@ s = content("Deployment", "Deployed as a REST API with a plain-language demo pag
   "Live demo goes here. Upload a fake evaluation clip, then a real In-the-Wild clip that the model gets wrong, and point to the reliability table on the page: it states the app's real accuracy, including where it fails.");
 image(s, path.join(FIG, "api_demo.png"), M, 1.4, 5.8, 5.35, "demo screenshot");
 bullets(s, ["FastAPI: /predict, /model-info, /health and the demo page",
-  "Same preprocessing as evaluation; 4 s windows, 2 s hop, mean score", "Live at spoofsentinel.onrender.com (CPU Docker image on Render); model on the Hugging Face Hub",
+  "Same preprocessing as evaluation; 4 s windows, 2 s hop, mean score", "Live at voiceguard.onrender.com (CPU Docker image on Render); model on the Hugging Face Hub",
   `Automated tests: ${pytest}; CI runs tests and the Docker build on every PR`, "Uploads are processed in memory and never stored"], 6.9, 1.6, 5.83, 5.0, 16);
 
 // ------------------------------------------------------------------ 16. conclusions
@@ -352,7 +352,7 @@ s.addText("Thank you. Questions?", { placeholder: "title" });
     T(s, n, { x: M + i * 4.1, y: 4.4, w: 3.8, h: 0.45, fontSize: 18, bold: true, color: "FFFFFF", objectName: `${n} name` });
     T(s, d, { x: M + i * 4.1, y: 4.9, w: 3.8, h: 1.2, fontSize: 13, color: "B9B4AA", valign: "top", objectName: `${n} role` });
   });
-T(s, "spoofsentinel.onrender.com · github.com/igmoiiz/SpoofSentinel · huggingface.co/igmoiiz/SpoofSentinel", { x: M, y: 6.55, w: 11, h: 0.4, fontSize: 13, color: "B9B4AA", objectName: "links" });
+T(s, "voiceguard.onrender.com · github.com/<your-user>/VoiceGuard · huggingface.co/igmoiiz/SpoofSentinel", { x: M, y: 6.55, w: 11, h: 0.4, fontSize: 13, color: "B9B4AA", objectName: "links" });
 s.addNotes("Each member summarises their own part in one sentence, then open the floor for questions.");
 
 // ------------------------------------------------------------------ write

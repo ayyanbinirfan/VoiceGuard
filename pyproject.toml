@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "spoofsentinel"
+name = "voiceguard"
 version = "0.1.0"
-description = "Generalizable audio deepfake detection against unseen synthesis attacks (CS455)"
+description = "Generalizable audio deepfake detection against unseen synthesis attacks"
 requires-python = ">=3.11,<3.12"
 
 [tool.setuptools.packages.find]

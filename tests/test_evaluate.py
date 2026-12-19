@@ -6,11 +6,11 @@ import yaml
 torch = pytest.importorskip("torch")
 pytest.importorskip("torchaudio")
 
-from spoofsentinel.config import load_config  # noqa: E402
-from spoofsentinel.data import manifests as M  # noqa: E402
-from spoofsentinel.evaluate import evaluate  # noqa: E402
-from spoofsentinel.train import train  # noqa: E402
 from tests.test_train import TINY  # noqa: E402
+from voiceguard.config import load_config  # noqa: E402
+from voiceguard.data import manifests as M  # noqa: E402
+from voiceguard.evaluate import evaluate  # noqa: E402
+from voiceguard.train import train  # noqa: E402
 
 
 @pytest.fixture

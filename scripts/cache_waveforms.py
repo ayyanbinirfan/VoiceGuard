@@ -16,10 +16,10 @@ import numpy as np
 import soundfile as sf
 from tqdm import tqdm
 
-from spoofsentinel.config import load_config
-from spoofsentinel.data.audio import float_to_int16, resample, to_mono
-from spoofsentinel.data.manifests import load_manifest
-from spoofsentinel.data.wave_cache import write_cache
+from voiceguard.config import load_config
+from voiceguard.data.audio import float_to_int16, resample, to_mono
+from voiceguard.data.manifests import load_manifest
+from voiceguard.data.wave_cache import write_cache
 
 log = logging.getLogger("cache_waveforms")
 

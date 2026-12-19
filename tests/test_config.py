@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from spoofsentinel.config import deep_merge, load_config
+from voiceguard.config import deep_merge, load_config
 
 ROOT = Path(__file__).resolve().parents[1]
 

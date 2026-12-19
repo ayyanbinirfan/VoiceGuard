@@ -9,9 +9,9 @@ import pandas as pd
 import torch
 from torch.utils.data import Dataset
 
-from spoofsentinel.data.audio import crop_or_pad, int16_to_float, load_audio, trim_silence
-from spoofsentinel.data.augment import build_waveform_augment
-from spoofsentinel.data.wave_cache import WaveCache
+from voiceguard.data.audio import crop_or_pad, int16_to_float, load_audio, trim_silence
+from voiceguard.data.augment import build_waveform_augment
+from voiceguard.data.wave_cache import WaveCache
 
 
 class SpoofDataset(Dataset):
@@ -69,7 +69,7 @@ class SpoofDataset(Dataset):
 
 
 class SSLFeatureDataset(Dataset):
-    """Returns (features [layers, dim] float32, label int64, utt_id str) from spoofsentinel.ssl_extract's cache.
+    """Returns (features [layers, dim] float32, label int64, utt_id str) from voiceguard.ssl_extract's cache.
 
     Rows are looked up by utt_id, so any subset or order of the split's manifest works.
     """

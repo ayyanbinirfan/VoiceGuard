@@ -40,9 +40,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the API image (downloads and checksums the checkpoint, as on Render)
-        run: docker build -f api/Dockerfile -t spoofsentinel .
+        run: docker build -f api/Dockerfile -t voiceguard .
       - name: Smoke test
         run: |
-          docker run -d --name api -p 7860:7860 spoofsentinel
+          docker run -d --name api -p 7860:7860 voiceguard
           for i in $(seq 30); do curl -sf localhost:7860/health && break; sleep 2; done
           curl -sf localhost:7860/model-info

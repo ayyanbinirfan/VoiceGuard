@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import soundfile as sf
 
-from spoofsentinel import LABELS
+from voiceguard import LABELS
 
 log = logging.getLogger(__name__)
 

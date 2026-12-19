@@ -97,7 +97,7 @@ const titlePage = [
   center("Department of Computer Science", 26, false, 600),
   center("CS455 Deep Learning, Fall 2026", 26, false, 60),
   center("Semester Project Proposal (Phase 1)", 26, false, 700),
-  center("SpoofSentinel", 44, true, 120),
+  center("VoiceGuard", 44, true, 120),
   center("Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks", 30, false, 900),
   center("Submitted by", 24, true, 120),
   ...table(["Name", "Registration No."],
@@ -118,7 +118,7 @@ const add = (...xs) => xs.flat().forEach((x) => body.push(x));
 add(
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 },
     children: [new TextRun({ text: "Abstract", bold: true, size: 26, font: FONT })] }),
-  P("Modern text-to-speech (TTS) and voice-conversion (VC) systems produce speech that most listeners cannot tell apart from a real recording. Detectors trained on benchmark data, known as spoofing countermeasures, make few errors on the synthesis methods they were trained on. Their error rises sharply, however, on methods they have never seen and on audio taken from the internet. This proposal describes SpoofSentinel, a binary classifier that separates bona fide (real) speech from spoofed (machine-made) speech. We train it from scratch on the ASVspoof 2019 Logical Access (LA) corpus and test it under two harder conditions: the LA evaluation set, whose attacks do not appear in training, and the In-the-Wild dataset of real and fake recordings of public figures. We do not propose a single model. Instead, we run a controlled series of experiments in which we change one factor at a time (input representation, architecture, regularization, optimization and data augmentation) and measure how each choice affects the gap between the equal error rate (EER) on seen attacks and the EER on unseen attacks. Our exploratory analysis has already found a silence shortcut in ASVspoof 2019. In the evaluation set, bona fide utterances begin with a median of 0.73 s of silence, while spoofed ones begin with only 0.03 s; In-the-Wild shows the opposite pattern. A dedicated control experiment will test whether our models rely on this cue. The best model will be deployed as a REST service."),
+  P("Modern text-to-speech (TTS) and voice-conversion (VC) systems produce speech that most listeners cannot tell apart from a real recording. Detectors trained on benchmark data, known as spoofing countermeasures, make few errors on the synthesis methods they were trained on. Their error rises sharply, however, on methods they have never seen and on audio taken from the internet. This proposal describes VoiceGuard, a binary classifier that separates bona fide (real) speech from spoofed (machine-made) speech. We train it from scratch on the ASVspoof 2019 Logical Access (LA) corpus and test it under two harder conditions: the LA evaluation set, whose attacks do not appear in training, and the In-the-Wild dataset of real and fake recordings of public figures. We do not propose a single model. Instead, we run a controlled series of experiments in which we change one factor at a time (input representation, architecture, regularization, optimization and data augmentation) and measure how each choice affects the gap between the equal error rate (EER) on seen attacks and the EER on unseen attacks. Our exploratory analysis has already found a silence shortcut in ASVspoof 2019. In the evaluation set, bona fide utterances begin with a median of 0.73 s of silence, while spoofed ones begin with only 0.03 s; In-the-Wild shows the opposite pattern. A dedicated control experiment will test whether our models rely on this cue. The best model will be deployed as a REST service."),
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 },
     children: [new TextRun({ text: "Table of Contents", bold: true, size: 26, font: FONT })] }),
@@ -329,7 +329,7 @@ add(H1("References"),
 
 // ------------------------------------------------------------------ document
 const doc = new Document({
-  creator: "SpoofSentinel group", title: "SpoofSentinel: Phase 1 Proposal",
+  creator: "VoiceGuard group", title: "VoiceGuard: Phase 1 Proposal",
   styles: {
     default: { document: { run: { font: FONT, size: 24 } } },
     paragraphStyles: [

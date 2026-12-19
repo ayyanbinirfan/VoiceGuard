@@ -2,10 +2,10 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from spoofsentinel.config import load_config  # noqa: E402
-from spoofsentinel.data import manifests as M  # noqa: E402
-from spoofsentinel.data.dataset import SpoofDataset  # noqa: E402
-from spoofsentinel.data.sampler import balanced_sampler, class_weights  # noqa: E402
+from voiceguard.config import load_config  # noqa: E402
+from voiceguard.data import manifests as M  # noqa: E402
+from voiceguard.data.dataset import SpoofDataset  # noqa: E402
+from voiceguard.data.sampler import balanced_sampler, class_weights  # noqa: E402
 
 
 def make(project, role, **pre):

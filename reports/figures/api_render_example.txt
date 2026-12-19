@@ -1,4 +1,4 @@
-$ curl -F "file=@LA_E_2775552.flac" https://spoofsentinel.onrender.com/predict
+$ curl -F "file=@LA_E_2775552.flac" https://voiceguard.onrender.com/predict
 {
     "p_spoof": 0.9999947547912598,
     "label": "spoof",

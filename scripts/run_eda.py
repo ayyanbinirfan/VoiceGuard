@@ -20,9 +20,9 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from tqdm import tqdm  # noqa: E402
 
-from spoofsentinel.config import load_config  # noqa: E402
-from spoofsentinel.data.audio import crop_or_pad, load_audio, silence_bounds  # noqa: E402
-from spoofsentinel.data.manifests import load_manifest  # noqa: E402
+from voiceguard.config import load_config  # noqa: E402
+from voiceguard.data.audio import crop_or_pad, load_audio, silence_bounds  # noqa: E402
+from voiceguard.data.manifests import load_manifest  # noqa: E402
 
 log = logging.getLogger("run_eda")
 SPLITS = ["train", "dev", "eval", "itw"]
@@ -150,8 +150,8 @@ def silence(dfs, cfg, out, dpi):
 
 def make_frontend(cfg, name):
     """Eval-mode front-end without CMVN, so figures show raw log-energies."""
-    from spoofsentinel.config import Cfg
-    from spoofsentinel.features.frontends import Frontend
+    from voiceguard.config import Cfg
+    from voiceguard.features.frontends import Frontend
 
     c = Cfg(cfg.copy())
     c["frontend"] = Cfg({**cfg.frontend, "name": name, "instance_cmvn": False})
@@ -218,9 +218,9 @@ def augmentation_demo(dfs, cfg, out, dpi):
     """One bonafide train utterance under each training augmentation (waveform + log-mel)."""
     import torch
 
-    from spoofsentinel.config import Cfg
-    from spoofsentinel.data.augment import add_noise, gain, rawboost_lite
-    from spoofsentinel.features.frontends import SpecAugment
+    from voiceguard.config import Cfg
+    from voiceguard.data.augment import add_noise, gain, rawboost_lite
+    from voiceguard.features.frontends import SpecAugment
 
     d, a = cfg.data, cfg.augment
     df = dfs["train"]

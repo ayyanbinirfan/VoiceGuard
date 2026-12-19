@@ -4,10 +4,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from spoofsentinel.config import load_config
-from spoofsentinel.data import manifests as M
-from spoofsentinel.data.audio import int16_to_float, load_audio
-from spoofsentinel.data.wave_cache import WaveCache, write_cache
+from voiceguard.config import load_config
+from voiceguard.data import manifests as M
+from voiceguard.data.audio import int16_to_float, load_audio
+from voiceguard.data.wave_cache import WaveCache, write_cache
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cache_waveforms import decode_int16  # noqa: E402

@@ -8,13 +8,13 @@ set -euo pipefail
 cfg="$1"; shift
 PY="${PY:-.venv/Scripts/python.exe}"
 [ -x "$PY" ] || PY=python
-id=$("$PY" -c "import sys; from spoofsentinel.config import load_config; print(load_config(sys.argv[1]).exp_id)" "$cfg")
+id=$("$PY" -c "import sys; from voiceguard.config import load_config; print(load_config(sys.argv[1]).exp_id)" "$cfg")
 latest() { ls -td runs/"${id}"_* 2>/dev/null | head -1 || true; }
 run=$(latest)
 if [ -n "$run" ] && [ -f "$run/last.pt" ] && [ ! -f "$run/metrics.json" ]; then
-    "$PY" -m spoofsentinel.train --resume "$run"
+    "$PY" -m voiceguard.train --resume "$run"
 else
-    "$PY" -m spoofsentinel.train --cfg "$cfg" "$@"
+    "$PY" -m voiceguard.train --cfg "$cfg" "$@"
     run=$(latest)
 fi
-"$PY" -m spoofsentinel.evaluate --run "$run"
+"$PY" -m voiceguard.evaluate --run "$run"

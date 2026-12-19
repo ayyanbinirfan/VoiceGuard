@@ -135,7 +135,7 @@ api:                               # service settings (ARCHITECTURE.md §6); the
   max_seconds: 60                  # longer audio → HTTP 422
   batch_size: 16                   # windows per forward pass
 
-plots:                             # spoofsentinel.plots → reports/figures (reads reports/results/*.csv)
+plots:                             # voiceguard.plots → reports/figures (reads reports/results/*.csv)
   dpi: 150
   groups:                          # grouped EER bar charts: figure name → experiment ids, in order
     frontends: [E01, E02, E03]

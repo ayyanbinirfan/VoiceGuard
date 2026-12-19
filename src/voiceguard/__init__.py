@@ -1,4 +1,4 @@
-"""SpoofSentinel: generalizable audio deepfake detection.
+"""VoiceGuard: generalizable audio deepfake detection.
 
 Conventions: labels bonafide = 0, spoof = 1; score = P(spoof).
 """

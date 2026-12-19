@@ -15,8 +15,8 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from api.inference import Detector  # noqa: E402
 from api.main import app  # noqa: E402
-from spoofsentinel.config import Cfg, load_config, save_config  # noqa: E402
-from spoofsentinel.models.registry import build_model  # noqa: E402
+from voiceguard.config import Cfg, load_config, save_config  # noqa: E402
+from voiceguard.models.registry import build_model  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SR = 16000
@@ -91,7 +91,7 @@ def test_too_long_is_422(client):
 
 def test_index_page(client):
     r = client.get("/")
-    assert r.status_code == 200 and "SpoofSentinel" in r.text
+    assert r.status_code == 200 and "VoiceGuard" in r.text
 
 
 def test_export_model(tmp_path):

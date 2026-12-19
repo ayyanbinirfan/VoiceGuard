@@ -1,9 +1,9 @@
 """Report figures → reports/figures/ (ARCHITECTURE.md §5, EXPERIMENTS.md "Analyses").
 
     python scripts/make_results_table.py          # first: builds reports/results/*.csv
-    python -m spoofsentinel.plots                 # summary figures for all runs
-    python -m spoofsentinel.plots --run runs/<id> # + DET, score histograms, confusion matrices for one run
-    python -m spoofsentinel.plots --run runs/<id> --failures   # + most confident wrong ITW predictions
+    python -m voiceguard.plots                 # summary figures for all runs
+    python -m voiceguard.plots --run runs/<id> # + DET, score histograms, confusion matrices for one run
+    python -m voiceguard.plots --run runs/<id> --failures   # + most confident wrong ITW predictions
 
 Summary figures read only reports/results/summary.csv and per_attack.csv, plus each run's log.csv
 for loss curves; per-run figures read the run's scores_<split>.csv. Which experiments go into which
@@ -25,11 +25,11 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 
-from spoofsentinel.config import Cfg, load_config, read_resolved  # noqa: E402
-from spoofsentinel.data.audio import crop_or_pad, load_audio  # noqa: E402
-from spoofsentinel.data.manifests import load_manifest  # noqa: E402
-from spoofsentinel.features.frontends import Frontend  # noqa: E402
-from spoofsentinel.metrics import confusion, det_curve  # noqa: E402
+from voiceguard.config import Cfg, load_config, read_resolved  # noqa: E402
+from voiceguard.data.audio import crop_or_pad, load_audio  # noqa: E402
+from voiceguard.data.manifests import load_manifest  # noqa: E402
+from voiceguard.features.frontends import Frontend  # noqa: E402
+from voiceguard.metrics import confusion, det_curve  # noqa: E402
 
 log = logging.getLogger("plots")
 SPLITS = ["dev", "eval", "itw"]

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from make_results_table import collect, exp_order, to_markdown  # noqa: E402
 
-from spoofsentinel import plots  # noqa: E402
+from voiceguard import plots  # noqa: E402
 
 
 def fake_run(runs: Path, exp_id: str, stamp: str, eers=(0.01, 0.1, 0.3), eval_only=None) -> Path:

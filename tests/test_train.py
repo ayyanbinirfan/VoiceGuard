@@ -6,9 +6,9 @@ import yaml
 torch = pytest.importorskip("torch")
 pytest.importorskip("torchaudio")
 
-from spoofsentinel.config import Cfg, load_config  # noqa: E402
-from spoofsentinel.data import manifests as M  # noqa: E402
-from spoofsentinel.train import build_scheduler, train  # noqa: E402
+from voiceguard.config import Cfg, load_config  # noqa: E402
+from voiceguard.data import manifests as M  # noqa: E402
+from voiceguard.train import build_scheduler, train  # noqa: E402
 
 TINY = {
     "exp_id": "T01",
@@ -76,7 +76,7 @@ def test_resume_continues_an_interrupted_run(fake_project):
 
 
 def test_save_atomic_replaces_and_leaves_no_temp(tmp_path):
-    from spoofsentinel.train import save_atomic
+    from voiceguard.train import save_atomic
 
     path = tmp_path / "last.pt"
     save_atomic({"epoch": 1}, path)

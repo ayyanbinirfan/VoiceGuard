@@ -1,6 +1,6 @@
-# SpoofSentinel: presentation and demo script
+# VoiceGuard: presentation and demo script
 
-Deck: `SpoofSentinel_Phase2_Slides.pptx`, 17 slides. Speaker notes for every slide are included in the deck.
+Deck: `VoiceGuard_Phase2_Slides.pptx`, 17 slides. Speaker notes for every slide are included in the deck.
 Build it with `node reports/presentation/build_slides.js <repo root> <out.pptx>`; every number is read from
 `reports/` and `runs/`.
 
@@ -8,11 +8,11 @@ Build it with `node reports/presentation/build_slides.js <repo root> <out.pptx>`
 
 1. Start the service:
    - **Local:** `uvicorn api.main:app --port 8000` and open http://localhost:8000.
-   - **Render:** open https://spoofsentinel.onrender.com about two minutes early, because the free instance sleeps
+   - **Render:** open https://voiceguard.onrender.com about two minutes early, because the free instance sleeps
      after 15 minutes idle. Each clip takes several seconds there (0.1 CPU); the local server is instant, so use it
      as the fallback if the network is slow.
 2. Copy the four demo clips below to the desktop. The scores were checked through the API code on 2026-12-06.
-3. Keep the "How reliable is it?" section of the page and `reports/final/SpoofSentinel_Phase2_Report.pdf` open in tabs.
+3. Keep the "How reliable is it?" section of the page and `reports/final/VoiceGuard_Phase2_Report.pdf` open in tabs.
 
 | # | File | Truth | App answer | Why show it |
 |---|---|---|---|---|

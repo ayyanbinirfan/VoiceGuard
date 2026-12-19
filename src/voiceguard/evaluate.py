@@ -1,7 +1,7 @@
 """Score a trained run on dev / eval / itw and compute every metric (ARCHITECTURE.md §5).
 
-    python -m spoofsentinel.evaluate --run runs/<run_id> --splits dev eval itw
-    python -m spoofsentinel.evaluate --run runs/<E01 run> --override configs/experiments/E09b.yaml
+    python -m voiceguard.evaluate --run runs/<run_id> --splits dev eval itw
+    python -m voiceguard.evaluate --run runs/<E01 run> --override configs/experiments/E09b.yaml
 
 The decision threshold is the EER threshold on dev, frozen and applied to every other split
 (CLAUDE.md rule 6). With --override, results go to runs/<run_id>/eval_<exp_id>/ so the
@@ -18,11 +18,11 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from spoofsentinel.config import load_config
-from spoofsentinel.data.manifests import load_manifest
-from spoofsentinel.metrics import classification_metrics, compute_eer, per_attack_eer
-from spoofsentinel.models.registry import build_model
-from spoofsentinel.train import make_loader, score
+from voiceguard.config import load_config
+from voiceguard.data.manifests import load_manifest
+from voiceguard.metrics import classification_metrics, compute_eer, per_attack_eer
+from voiceguard.models.registry import build_model
+from voiceguard.train import make_loader, score
 
 log = logging.getLogger("evaluate")
 

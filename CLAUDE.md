@@ -1,11 +1,11 @@
-# CLAUDE.md — SpoofSentinel
+# CLAUDE.md — VoiceGuard
 
 Operating instructions for Claude Code. Read this file fully before any action. Then read, in order:
 `docs/PROJECT_SPEC.md` → `docs/DATA.md` → `docs/ARCHITECTURE.md` → `docs/EXPERIMENTS.md` → `docs/DECISIONS.md` → `docs/ROADMAP.md`.
 
 ## 1. What this project is
 
-**SpoofSentinel: Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks.**
+**VoiceGuard: Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks.**
 CS455 Deep Learning course project (Fall 2026, Air University Multan). Binary classifier: `bonafide` (real human speech) vs `spoof` (TTS / voice conversion). Trained on ASVspoof 2019 LA, evaluated on (a) seen attacks, (b) unseen attacks, (c) real-world In-the-Wild data. Deployed as a FastAPI REST service.
 
 Research question: *Which input representation, architecture, and augmentation choices reduce the generalization gap between seen-attack and unseen-attack / in-the-wild EER?*
@@ -38,15 +38,15 @@ Deadlines (hard):
 
 ## 4. Repository layout (create exactly this)
 
-`spoofsentinel/` below **is the repository root** (this folder) — do not create a nested `spoofsentinel/` directory. The only nested package is `src/spoofsentinel/`.
+`voiceguard/` below **is the repository root** (this folder) — do not create a nested `voiceguard/` directory. The only nested package is `src/voiceguard/`.
 
 ```
-spoofsentinel/                  # = repo root
+voiceguard/                  # = repo root
 ├── CLAUDE.md
 ├── README.md
 ├── requirements.txt            # readable dependency list
 ├── requirements.lock.txt       # pip freeze, exact versions (committed)
-├── pyproject.toml              # package metadata; `pip install -e .` makes `spoofsentinel` importable
+├── pyproject.toml              # package metadata; `pip install -e .` makes `voiceguard` importable
 ├── .gitignore
 ├── configs/
 │   ├── base.yaml
@@ -55,7 +55,7 @@ spoofsentinel/                  # = repo root
 │   └── processed/              # manifests (csv), stats (gitignored except manifests)
 ├── dataset/                    # raw downloads + unzipped LA/ and release_in_the_wild/ (gitignored, read-only)
 ├── cache/                      # wave/ int16 waveform memmaps, ssl/ pooled features (gitignored)
-├── src/spoofsentinel/
+├── src/voiceguard/
 │   ├── __init__.py
 │   ├── config.py               # yaml load + deep merge → Cfg (dict with attribute access)
 │   ├── seed.py
@@ -121,11 +121,11 @@ python scripts/verify_env.py                         # GPU/arch/libs check
 python scripts/build_manifests.py --cfg configs/base.yaml
 python scripts/run_eda.py --cfg configs/base.yaml    # writes reports/eda/*
 python scripts/cache_waveforms.py --cfg configs/base.yaml --splits train dev eval itw
-python -m spoofsentinel.train --cfg configs/experiments/E01.yaml
-python -m spoofsentinel.evaluate --run runs/<run_id> --splits dev eval itw
-python -m spoofsentinel.evaluate --run runs/<E01_run_id> --override configs/experiments/E09b.yaml   # eval-only ablation
+python -m voiceguard.train --cfg configs/experiments/E01.yaml
+python -m voiceguard.evaluate --run runs/<run_id> --splits dev eval itw
+python -m voiceguard.evaluate --run runs/<E01_run_id> --override configs/experiments/E09b.yaml   # eval-only ablation
 python scripts/make_results_table.py                 # reports/results/summary.csv + .md
-python -m spoofsentinel.ssl_extract --cfg configs/experiments/E20.yaml
+python -m voiceguard.ssl_extract --cfg configs/experiments/E20.yaml
 python scripts/export_model.py --run runs/<run_id>   # → api/model/
 uvicorn api.main:app --host 0.0.0.0 --port 8000      # Docker uses PORT=7860
 pytest -q

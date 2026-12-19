@@ -3,8 +3,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from spoofsentinel.config import load_config
-from spoofsentinel.data import manifests as M
+from voiceguard.config import load_config
+from voiceguard.data import manifests as M
 
 
 def build_all(project):

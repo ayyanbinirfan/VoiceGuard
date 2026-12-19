@@ -1,6 +1,6 @@
 """Offline WavLM features for E20 (ARCHITECTURE.md M4), cached once so the head trains in minutes.
 
-    python -m spoofsentinel.ssl_extract --cfg configs/experiments/E20.yaml [--splits train dev eval itw]
+    python -m voiceguard.ssl_extract --cfg configs/experiments/E20.yaml [--splits train dev eval itw]
 
 Per split, in cache/ssl/<model>/:
   <split>.npy      [N, layers, 2 * hidden] float16: mean and std over time of every hidden layer
@@ -24,8 +24,8 @@ import pandas as pd
 import torch
 from tqdm import tqdm
 
-from spoofsentinel.config import load_config
-from spoofsentinel.data.manifests import load_manifest
+from voiceguard.config import load_config
+from voiceguard.data.manifests import load_manifest
 
 log = logging.getLogger("ssl_extract")
 
@@ -52,7 +52,7 @@ def load_encoder(model_id: str, device):
 
 @torch.no_grad()
 def extract_split(cfg, split: str, encoder, normalize: bool, device) -> Path:
-    from spoofsentinel.train import make_loader  # late import: train imports the data modules
+    from voiceguard.train import make_loader  # late import: train imports the data modules
 
     out = ssl_cache_dir(cfg)
     npy, ids_csv = out / f"{split}.npy", out / f"{split}.ids.csv"

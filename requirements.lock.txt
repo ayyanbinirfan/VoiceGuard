@@ -56,7 +56,6 @@ scikit-learn==1.9.1
 scipy==1.17.1
 shellingham==1.5.4
 soundfile==0.14.0
--e git+https://github.com/igmoiiz/SpoofSentinel.git@f28533ecd5bf845a780a4f27fad2b8ab983aeb17#egg=spoofsentinel
 starlette==1.10.0
 sympy==1.14.0
 threadpoolctl==3.8.0
