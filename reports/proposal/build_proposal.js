@@ -93,20 +93,9 @@ const center = (t, size, bold = false, after = 120) => new Paragraph({
   children: [new TextRun({ text: t, size, bold, font: FONT })],
 });
 const titlePage = [
-  center("AIR UNIVERSITY MULTAN", 32, true, 60),
-  center("Department of Computer Science", 26, false, 600),
-  center("CS455 Deep Learning, Fall 2026", 26, false, 60),
-  center("Semester Project Proposal (Phase 1)", 26, false, 700),
   center("VoiceGuard", 44, true, 120),
   center("Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks", 30, false, 900),
-  center("Submitted by", 24, true, 120),
-  ...table(["Name", "Registration No."],
-    [["Abdul Moaiz", "233507"], ["Abdullah Nadeem", "233577"], ["Shah Abdullah", "233585"]],
-    [3600, 2400], "Group members").slice(1),
-  center("Section: CS-A-F23-7th", 24, false, 500),
-  center("Submitted to", 24, true, 120),
-  center("Dr. Abdul Jabbar", 26, false, 500),
-  center("December 7, 2026", 24, false, 0),
+  center("Proposal", 26, false, 700),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 tab = 0; // the members table on the title page is not numbered

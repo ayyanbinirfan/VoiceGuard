@@ -6,7 +6,7 @@ Operating instructions for Claude Code. Read this file fully before any action. 
 ## 1. What this project is
 
 **VoiceGuard: Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks.**
-CS455 Deep Learning course project (Fall 2026, Air University Multan). Binary classifier: `bonafide` (real human speech) vs `spoof` (TTS / voice conversion). Trained on ASVspoof 2019 LA, evaluated on (a) seen attacks, (b) unseen attacks, (c) real-world In-the-Wild data. Deployed as a FastAPI REST service.
+Deep learning project. Binary classifier: `bonafide` (real human speech) vs `spoof` (TTS / voice conversion). Trained on ASVspoof 2019 LA, evaluated on (a) seen attacks, (b) unseen attacks, (c) real-world In-the-Wild data. Deployed as a FastAPI REST service.
 
 Research question: *Which input representation, architecture, and augmentation choices reduce the generalization gap between seen-attack and unseen-attack / in-the-wild EER?*
 

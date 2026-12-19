@@ -25,10 +25,10 @@ Build it with `node reports/presentation/build_slides.js <repo root> <out.pptx>`
 
 | Slides | Speaker | Time | Content |
 |---|---|---|---|
-| 1–3 | Abdul Moaiz | 3 min | Problem, research question, five-stage design |
-| 4–7 | Abdullah Nadeem | 3 min | Data, the silence cue, models, evaluation protocol |
-| 8–14 | Abdul Moaiz | 5 min | Results: gap, architectures, shortcut, augmentation, WavLM, final model, failures |
-| 15 + live demo | Shah Abdullah | 3 min | Deployment, then clips 1 → 4 in the browser |
+| 1–3 | Presenter | 3 min | Problem, research question, five-stage design |
+| 4–7 | Presenter | 3 min | Data, the silence cue, models, evaluation protocol |
+| 8–14 | Presenter | 5 min | Results: gap, architectures, shortcut, augmentation, WavLM, final model, failures |
+| 15 + live demo | Presenter | 3 min | Deployment, then clips 1 → 4 in the browser |
 | 16–17 | all | 1 min | Conclusions, contributions, questions |
 
 ### Live demo

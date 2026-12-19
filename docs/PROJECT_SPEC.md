@@ -3,7 +3,7 @@
 ## 1. Title
 **VoiceGuard: Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks**
 
-Group members: Abdul Moaiz (233507), Abdullah Nadeem (233577), Shah Abdullah (233585) · Section CS-A-F23-7th · Instructor: Dr. Abdul Jabbar
+Focus: audio deepfake detection and generalization to unseen synthesis attacks.
 
 ## 2. Problem
 Text-to-speech (TTS) and voice-conversion (VC) systems now produce speech that humans frequently cannot distinguish from real speech. This enables voice-clone fraud, impersonation and attacks on voice-biometric authentication. Automatic spoofing countermeasures (CMs) exist, but they are trained on a fixed set of synthesis algorithms and are deployed against algorithms they have never seen.

@@ -161,20 +161,9 @@ const center = (t, size, bold = false, after = 120) => new Paragraph({
   children: [new TextRun({ text: t, size, bold, font: FONT })],
 });
 const titlePage = [
-  center("AIR UNIVERSITY MULTAN", 32, true, 60),
-  center("Department of Computer Science", 26, false, 600),
-  center("CS455 Deep Learning, Fall 2026", 26, false, 60),
-  center("Semester Project Final Report (Phase 2)", 26, false, 700),
   center("VoiceGuard", 44, true, 120),
   center("Generalizable Audio Deepfake Detection Against Unseen Synthesis Attacks", 30, false, 900),
-  center("Submitted by", 24, true, 120),
-  ...table(["Name", "Registration No."],
-    [["Abdul Moaiz", "233507"], ["Abdullah Nadeem", "233577"], ["Shah Abdullah", "233585"]],
-    [3600, 2400], "Group members").slice(1),
-  center("Section: CS-A-F23-7th", 24, false, 500),
-  center("Submitted to", 24, true, 120),
-  center("Dr. Abdul Jabbar", 26, false, 500),
-  center("December 21, 2026", 24, false, 0),
+  center("Final Report", 26, false, 700),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 tab = 0;
@@ -365,8 +354,8 @@ add(H1("5. Deployment"),
   ...["python scripts/export_model.py --run runs/<run_id>", "docker build -f api/Dockerfile -t voiceguard .",
     "docker run -p 8000:7860 voiceguard", "curl -F \"file=@clip.wav\" http://localhost:8000/predict"]
     .map((c) => new Paragraph({ children: [new TextRun({ text: c, font: "Consolas", size: 19 })], spacing: { after: 40 }, indent: { left: 400 } })),
-  P("The demo page is then available at http://localhost:8000 and interactive API documentation at /docs. The service has no authentication. This is acceptable for a course demonstration but would have to change before any real public use."),
-  P("The trained checkpoint is also published on the Hugging Face Hub (huggingface.co/igmoiiz/SpoofSentinel) together with the code. The repository includes a Render Blueprint (`render.yaml`) that deploys the same image as a free web service: a build from a fresh clone downloads the checkpoint from the Hub at a pinned revision and verifies its SHA-256 checksum before the image is assembled."),
+  P("The demo page is then available at http://localhost:8000 and interactive API documentation at /docs. The service has no authentication. This is acceptable for a demonstration but would have to change before any real public use."),
+  P("The repository includes a Render Blueprint (`render.yaml`) that deploys the same image as a free web service: a build from a fresh clone downloads the checkpoint at a pinned revision and verifies its SHA-256 checksum before the image is assembled."),
   P(`**Live deployment.** The service runs on Render's free tier at https://voiceguard-43cb.onrender.com, built from the Blueprint. Sent the same evaluation clip as above, it returned identical scores; on the free instance (0.1 CPU) the request took ${renderLatency} s, against under a second locally, and the instance sleeps after 15 minutes without traffic, so the first request after a pause takes about a minute.`),
 );
 
@@ -398,13 +387,9 @@ add(H1("7. Conclusion and Future Work"),
   P("Future work should therefore start with how models are chosen: a validation set that includes held-out attacks or real-world recordings, kept separate from the final test sets. Once that is in place, the natural next model would combine training without silence, RawBoost-style and codec augmentation, and a self-supervised front-end that is fine-tuned rather than frozen, trained with several seeds."),
 );
 
-// 8. Contributions
-add(H1("8. Member Contributions"),
-  table(["Member", "Registration No.", "Contribution"],
-    [["Abdul Moaiz", "233507", "Research question and experiment design; model architectures and the training pipeline; the from-scratch experiments (Stages A-E) and the final-model selection; analysis of the generalization gap and the silence shortcut; the Hugging Face model release; technical supervision of the group."],
-     ["Abdullah Nadeem", "233577", "Literature review and related work; dataset acquisition and verification (ASVspoof 2019 LA and In-the-Wild downloads, licenses, class counts checked against the EDA); exploratory data analysis write-up; independently reproducing the results table and figures from the saved runs; references, editing and proofreading of both reports."],
-     ["Shah Abdullah", "233585", "Deployment and testing: the FastAPI service's demo page and the Docker image testing; deploying the API on Render; testing the live system with the group's own recordings and online clips; running and extending the automated test suite; presentation slides and the demo video."]],
-    [2000, 1500, 5500], "Division of work"),
+// 8. Project scope
+add(H1("8. Project Scope"),
+  P("This report covers the model design, experiments, evaluation, and deployment of VoiceGuard.")
 );
 
 // References (IEEE), same list as the proposal

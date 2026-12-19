@@ -81,7 +81,7 @@ pres.defineSlideMaster({
     { placeholder: { options: { name: "title", type: "title", x: M, y: 0.35, w: W - 2 * M, h: 0.9,
       fontFace: THEME.headFontFace, fontSize: 32, bold: true, color: C.text1, valign: "middle", margin: 0 }, text: "" } },
     { image: { path: path.join(ASSET, "mark_ink.png"), x: M, y: 6.98, w: 0.3, h: 0.24 } },
-    { text: { text: "VoiceGuard · CS455 Deep Learning", options: { x: M + 0.4, y: 6.95, w: 6, h: 0.3,
+    { text: { text: "VoiceGuard · Audio deepfake detection", options: { x: M + 0.4, y: 6.95, w: 6, h: 0.3,
       fontFace: THEME.bodyFontFace, fontSize: 10, color: C.accent5, margin: 0, valign: "middle" } } },
   ],
   slideNumber: { x: W - M - 0.6, y: 6.95, w: 0.6, h: 0.3, fontFace: THEME.bodyFontFace, fontSize: 10, color: C.accent5, align: "right" },
@@ -131,11 +131,7 @@ let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Opening" });
 s.addImage({ path: path.join(ASSET, "mark_white.png"), x: M, y: 0.8, w: 1.6, h: 1.29, objectName: "logo" });
 s.addText("VoiceGuard", { placeholder: "title" });
 T(s, "Generalisable audio deepfake detection against unseen synthesis attacks", { x: M, y: 3.85, w: 10.5, h: 0.6, fontSize: 22, color: "D8D4CC", objectName: "subtitle" });
-T(s, [
-  { text: "Abdul Moaiz (233507) · Abdullah Nadeem (233577) · Shah Abdullah (233585)", options: { breakLine: true } },
-  { text: "CS455 Deep Learning, Fall 2026 · Section CS-A-F23-7th · Instructor: Dr. Abdul Jabbar", options: { breakLine: true } },
-  { text: "Air University Multan" },
-], { x: M, y: 5.3, w: 11, h: 1.2, fontSize: 14, color: "B9B4AA", valign: "top", objectName: "team" });
+T(s, "Audio deepfake detection", { x: M, y: 5.3, w: 11, h: 1.2, fontSize: 14, color: "B9B4AA", valign: "top", objectName: "tagline" });
 s.addNotes("Introduce the team and the one-line goal: a detector that tells real human speech from AI-generated speech, and an honest test of whether it works on voice generators and recordings it has never seen.");
 
 // ------------------------------------------------------------------ 2. problem
@@ -345,14 +341,8 @@ T(s, [{ text: "Limitations", options: { bold: true, breakLine: true, fontSize: 1
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Closing" });
 s.addImage({ path: path.join(ASSET, "mark_white.png"), x: M, y: 0.8, w: 1.25, h: 1.01, objectName: "logo" });
 s.addText("Thank you. Questions?", { placeholder: "title" });
-[["Abdul Moaiz", "Experiment design, models and training, analysis, Hugging Face release"],
- ["Abdullah Nadeem", "Literature review, dataset verification, EDA write-up, reproduction, editing"],
- ["Shah Abdullah", "Demo page and Docker testing, Render deployment, live testing, tests, slides"]]
-  .forEach(([n, d], i) => {
-    T(s, n, { x: M + i * 4.1, y: 4.4, w: 3.8, h: 0.45, fontSize: 18, bold: true, color: "FFFFFF", objectName: `${n} name` });
-    T(s, d, { x: M + i * 4.1, y: 4.9, w: 3.8, h: 1.2, fontSize: 13, color: "B9B4AA", valign: "top", objectName: `${n} role` });
-  });
-T(s, "voiceguard-43cb.onrender.com · github.com/ayyanbinirfan/VoiceGuard · huggingface.co/igmoiiz/SpoofSentinel", { x: M, y: 6.55, w: 11, h: 0.4, fontSize: 13, color: "B9B4AA", objectName: "links" });
+T(s, "VoiceGuard · Audio deepfake detection", { x: M, y: 4.4, w: 11, h: 1.2, fontSize: 18, bold: true, color: "FFFFFF", objectName: "closing" });
+T(s, "voiceguard-43cb.onrender.com · github.com/ayyanbinirfan/VoiceGuard", { x: M, y: 6.55, w: 11, h: 0.4, fontSize: 13, color: "B9B4AA", objectName: "links" });
 s.addNotes("Each member summarises their own part in one sentence, then open the floor for questions.");
 
 // ------------------------------------------------------------------ write
